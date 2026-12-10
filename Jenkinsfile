@@ -34,5 +34,10 @@ pipeline {
                 }
             }
         }
+        stage('Docker Deploy') {
+            steps {
+                sh 'docker compose -p ssa7_azizdaoudi up -d --build'
+            }
+        }
     }
 }
