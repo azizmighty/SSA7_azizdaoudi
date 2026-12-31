@@ -17,6 +17,7 @@ pipeline {
                 dir('backend') {
                     sh 'mvn clean package -DskipTests'
                 }
+archiveArtifacts artifacts: 'backend/target/*.jar', fingerprint: true
             }
         }
         stage('SonarQube Analysis') {
